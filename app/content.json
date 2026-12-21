@@ -1,0 +1,39 @@
+{
+  "profile": {
+    "name": "Rifq Nur Fikr Akmal",
+    "role": "Graphic Designer",
+    "headline": "Turning ideas into visual stories.",
+    "bio": "Mahasiswa Teknik Informatika yang membuat poster, banner, dan konten media sosial. Berbasis di Depok, Indonesia, dan terbuka untuk kolaborasi.",
+    "avatar": "/works/RIFQ__15_-_05_-_2026_.png",
+    "cv": "/CV_Rifq_Nur_Fikr_Akmal.pdf"
+  },
+  "about": {
+    "lead": "Saya mahasiswa semester lima di STT Terpadu Nurul Fikri. Perjalanan desain saya berjalan bersama organisasi: dari staff Media Kreatif HIMA TI pada 2025, menjadi kepala divisinya pada 2026, dan kini juga mendesain untuk SahabatBerbagi.org. Fokus saya pada poster digital, banner, dan grafis media sosial, ditambah minat pada analisis data dan frontend development.",
+    "education": [
+      {"name": "STT Terpadu Nurul Fikri", "detail": "Teknik Informatika, 2024 – sekarang. IPS semester 4: 3,85. IPK: 3,66."},
+      {"name": "SMA Negeri 15 Depok", "detail": "Ilmu Pengetahuan Sosial, 2021 – 2024."}
+    ],
+    "award": "Penghargaan 2026: Best Group, mata kuliah Artificial Intelligence."
+  },
+  "experience": [
+    {"role": "Graphic Designer", "organization": "SahabatBerbagi.org (Zakat Sukses)", "year": "2026 – sekarang"},
+    {"role": "Kadiv Media Kreatif", "organization": "HIMA TI STT NF", "year": "2026 – sekarang"},
+    {"role": "Kadiv Media Kreatif", "organization": "LDMKM Grand Prix Cepat", "year": "2026"},
+    {"role": "Kadiv Media", "organization": "Oscar 3.0", "year": "2026"},
+    {"role": "Media", "organization": "Company Visit ke Red Hat", "year": "2026"},
+    {"role": "Staff Media Kreatif", "organization": "HIMA TI STT NF", "year": "2025 – 2026"},
+    {"role": "Kadiv Media", "organization": "Musyawarah Besar HIMA TI", "year": "2025"},
+    {"role": "Kadiv IT Support", "organization": "Big Tech Vol.4", "year": "2025"},
+    {"role": "Mentor", "organization": "Ospek Jurusan Teknik Informatika", "year": "2025"},
+    {"role": "Staff Fundraising", "organization": "Oscar 2.0", "year": "2025"}
+  ],
+  "skills": {
+    "Tools desain": ["Adobe Photoshop", "Figma", "Canva"],
+    "Teknis": ["MySQL", "Python", "HTML", "Artificial Intelligence"],
+    "Soft skill": ["Bahasa Inggris", "Public speaking", "Berani mencoba", "Mau belajar lebih", "Mudah berbaur", "Cepat beradaptasi"]
+  },
+  "contacts": [
+    {"label": "Email", "value": "rifqnur06@gmail.com", "url": "mailto:rifqnur06@gmail.com"},
+    {"label": "WhatsApp", "value": "+62 823-1037-7071", "url": "https://wa.me/6282310377071"}
+  ]
+}
