@@ -146,12 +146,12 @@ export default function Page() {
             <div className="row"><a className="btn" href="#projects">Explore my work</a><a className="btn ghost" href={profile.cv || cv} download><Download size={18}/>Download CV</a></div>
           </motion.div>
         </section>
-        <section id="about"><h2>About me</h2>
+        <motion.section id="about" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>About me</h2>
           <p className="lead">{about.lead}</p>
           <div className="two">{about.education.map(item => <div key={item.name}><h3>{item.name}</h3><p className="muted">{item.detail}</p></div>)}</div>
           <p className="muted">{about.award}</p>
-        </section>
-        <section id="projects"><h2>My projects</h2>
+        </motion.section>
+        <motion.section id="projects" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>My projects</h2>
           <div className="chips">{cats.map(c => <button key={c} aria-pressed={cat === c} onClick={() => chooseCategory(c)}>{c}</button>)}</div>
           {!shown.length && <p className="muted">Belum ada karya di kategori ini. Pilih “Semua” untuk melihat karya lain.</p>}
           <div className="work-gallery" key={`${cat}-${cardRun}`}>
@@ -171,16 +171,16 @@ export default function Page() {
               </div>
             ))}
           </div>
-        </section>
-        <section id="experience"><h2>Experience</h2>
+        </motion.section>
+        <motion.section id="experience" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>Experience</h2>
           <ol className="tracks">{experienceList.map((item,i) => <li key={item.role+item.organization}><span>{i+1}</span><div><b>{item.role}</b><small>{item.organization}</small></div><time>{item.year}</time></li>)}</ol>
-        </section>
-        <section id="skills"><h2>Skills &amp; tools</h2>
+        </motion.section>
+        <motion.section id="skills" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>Skills &amp; tools</h2>
           {Object.entries(skillsList).map(([k,v]) => <div key={k}><h3>{k}</h3><ul className="tags">{v.map(s => <li key={s}>{s}</li>)}</ul></div>)}
-        </section>
-        <section id="contact"><h2>Have a project in mind?<br/>Let’s create something great together.</h2>
+        </motion.section>
+        <motion.section id="contact" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>Have a project in mind?<br/>Let’s create something great together.</h2>
           <div className="row">{contactsList.map(item => <a key={item.label} className="btn ghost" href={item.url} target="_blank" rel="noreferrer">{item.label}: {item.value}</a>)}</div>
-        </section>
+        </motion.section>
       </main>
       <button className="editor-toggle" onClick={() => adminLogged ? setEditor(true) : setLoginOpen(true)} aria-label="Kelola portofolio"><Settings/></button>
       <a href="#home" className="up" aria-label="Kembali ke atas"><ArrowUp/></a>
