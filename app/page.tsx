@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
-import { Home, User, LayoutGrid, Briefcase, Wrench, Mail, Download, X, ArrowUp, Settings, ChevronLeft, ChevronRight, Plus, Trash2 } from "lucide-react";
+import { Home, User, LayoutGrid, Briefcase, Wrench, Mail, Download, X, ArrowUp, Settings, ChevronLeft, ChevronRight, Plus, Trash2, Sun, Moon } from "lucide-react";
 import { works } from "./works";
 
 const nav = [["home","Home",Home],["about","About",User],["projects","Projects",LayoutGrid],["experience","Experience",Briefcase],["skills","Skills",Wrench],["contact","Contact",Mail]] as const;
@@ -38,6 +38,7 @@ export default function Page() {
   const [open, setOpen] = useState<(typeof works)[number] | null>(null);
   const [active, setActive] = useState("home");
   const [loading, setLoading] = useState(true);
+  const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [editor, setEditor] = useState(false);
   const [workList, setWorkList] = useState<(typeof works)[number][]>(works);
   const [profile, setProfile] = useState({ name: "Rifq Nur Fikr Akmal", role: "Graphic Designer", headline: "Turning ideas into visual stories.", bio: "Mahasiswa Teknik Informatika yang membuat poster, banner, dan konten media sosial. Berbasis di Depok, Indonesia, dan terbuka untuk kolaborasi.", avatar: "/works/RIFQ__15_-_05_-_2026_.png", cv: "/CV_Rifq_Nur_Fikr_Akmal.pdf" });
@@ -50,6 +51,13 @@ export default function Page() {
   const [experienceList, setExperienceList] = useState(experience.map(([role,organization,year]) => ({ role, organization, year })));
   const [skillsList, setSkillsList] = useState(skills);
   const [contactsList, setContactsList] = useState(contacts.map(([label,value,url]) => ({ label, value, url })));
+  useEffect(() => {
+    const saved = localStorage.getItem("portfolio-theme");
+    const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    const initial = saved === "light" || saved === "dark" ? saved : preferred;
+    setTheme(initial);
+    document.documentElement.dataset.theme = initial;
+  }, []);
   useEffect(() => {
     fetch("/api/admin/login").then(r => r.json()).then(d => setAdminLogged(Boolean(d.authenticated))).catch(() => {});
     fetch("/api/content").then(r => r.ok ? r.json() : null).then(data => {
@@ -74,6 +82,12 @@ export default function Page() {
     addEventListener("keydown", esc);
     return () => removeEventListener("keydown", esc);
   }, [open]);
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    setTheme(next);
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("portfolio-theme", next);
+  };
   const chooseCategory = (c: string) => { setCat(c); setCardRun(run => run + 1); };
   const pick = (c: string) => { chooseCategory(c); document.getElementById("projects")?.scrollIntoView(); };
   const shown = workList.filter(w => cat === "Semua" || w.category === cat);
@@ -136,7 +150,7 @@ export default function Page() {
       </aside>
       <nav className="bottom">{links}</nav>
       <main>
-        <header className="top"><a href="#projects">Karya</a><a href="#contact">Hubungi saya</a></header>
+        <header className="top"><a href="#projects">Karya</a><a href="#contact">Hubungi saya</a><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Ganti ke mode ${theme === "dark" ? "terang" : "gelap"}`} title={`Mode ${theme === "dark" ? "gelap" : "terang"}`}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button></header>
         <section id="home" className="hero">
           <motion.div className="avatar" initial={{opacity:0, scale:.85, rotate:-4}} animate={{opacity:1, scale:1, rotate:0}} transition={{duration:.8, ease:"easeOut"}}><Image src={profile.avatar} alt={profile.name} fill priority sizes="600px" unoptimized/></motion.div>
           <motion.div initial="hidden" animate="show" variants={{hidden:{}, show:{transition:{staggerChildren:.09}}}}>
@@ -146,23 +160,23 @@ export default function Page() {
             <div className="row"><a className="btn" href="#projects">Explore my work</a><a className="btn ghost" href={profile.cv || cv} download><Download size={18}/>Download CV</a></div>
           </motion.div>
         </section>
-        <motion.section id="about" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>About me</h2>
+        <motion.section id="about" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,ease:[.22,1,.36,1]}}><h2>About me</h2>
           <p className="lead">{about.lead}</p>
           <div className="two">{about.education.map(item => <div key={item.name}><h3>{item.name}</h3><p className="muted">{item.detail}</p></div>)}</div>
           <p className="muted">{about.award}</p>
         </motion.section>
-        <motion.section id="projects" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>My projects</h2>
+        <motion.section id="projects" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.08}} transition={{duration:.55,ease:[.22,1,.36,1]}}><h2>My projects</h2>
           <div className="chips">{cats.map(c => <button key={c} aria-pressed={cat === c} onClick={() => chooseCategory(c)}>{c}</button>)}</div>
           {!shown.length && <p className="muted">Belum ada karya di kategori ini. Pilih “Semua” untuk melihat karya lain.</p>}
           <div className="work-gallery" key={`${cat}-${cardRun}`}>
             {projectGroups.map(({category, items}, groupIndex) => (
               <div className="category-gallery" key={category}>
-                <motion.div className="category-heading" initial={{opacity:0,x:24}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.25}} transition={{duration:.65,ease:[.22,1,.36,1]}}>
+                <motion.div className="category-heading" initial={{opacity:0,x:16}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.25}} transition={{duration:.48,ease:[.22,1,.36,1]}}>
                   <span>{String(groupIndex + 1).padStart(2,"0")}</span><h3>{category}</h3><span>{items.length} KARYA</span>
                 </motion.div>
                 <motion.div className="grid" initial="hidden" whileInView="show" viewport={{once:true,amount:.12}} variants={{hidden:{},show:{transition:{staggerChildren:.08}}}}>
                   {items.map(w => (
-                    <motion.button key={w.src} className="card" onClick={() => { setSlideDirection(1); setOpen(w); }} variants={{hidden:{opacity:0,x:32,scale:.97},show:{opacity:1,x:0,scale:1,transition:{duration:.6,ease:[.22,1,.36,1]}}}}>
+                    <motion.button key={w.src} className="card" onClick={() => { setSlideDirection(1); setOpen(w); }} variants={{hidden:{opacity:0,x:18,scale:.985},show:{opacity:1,x:0,scale:1,transition:{duration:.48,ease:[.22,1,.36,1]}}}}>
                       <span className="thumb"><Image src={w.src} alt={w.title} fill sizes="(max-width:768px) 78vw, 25vw" unoptimized/></span>
                       <b>{w.title}</b><small>{w.category} · {w.year}</small>
                     </motion.button>
@@ -172,13 +186,13 @@ export default function Page() {
             ))}
           </div>
         </motion.section>
-        <motion.section id="experience" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>Experience</h2>
+        <motion.section id="experience" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,ease:[.22,1,.36,1]}}><h2>Experience</h2>
           <ol className="tracks">{experienceList.map((item,i) => <li key={item.role+item.organization}><span>{i+1}</span><div><b>{item.role}</b><small>{item.organization}</small></div><time>{item.year}</time></li>)}</ol>
         </motion.section>
-        <motion.section id="skills" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>Skills &amp; tools</h2>
+        <motion.section id="skills" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,ease:[.22,1,.36,1]}}><h2>Skills &amp; tools</h2>
           {Object.entries(skillsList).map(([k,v]) => <div key={k}><h3>{k}</h3><ul className="tags">{v.map(s => <li key={s}>{s}</li>)}</ul></div>)}
         </motion.section>
-        <motion.section id="contact" initial={{opacity:0,y:28}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.7,ease:[.22,1,.36,1]}}><h2>Have a project in mind?<br/>Let’s create something great together.</h2>
+        <motion.section id="contact" initial={{opacity:0,y:18}} whileInView={{opacity:1,y:0}} viewport={{once:true,amount:.15}} transition={{duration:.55,ease:[.22,1,.36,1]}}><h2>Have a project in mind?<br/>Let’s create something great together.</h2>
           <div className="row">{contactsList.map(item => <a key={item.label} className="btn ghost" href={item.url} target="_blank" rel="noreferrer">{item.label}: {item.value}</a>)}</div>
         </motion.section>
       </main>
