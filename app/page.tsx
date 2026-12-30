@@ -41,7 +41,7 @@ export default function Page() {
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [editor, setEditor] = useState(false);
   const [workList, setWorkList] = useState<(typeof works)[number][]>(works);
-  const [profile, setProfile] = useState({ name: "Rifq Nur Fikr Akmal", role: "Graphic Designer", headline: "Turning ideas into visual stories.", bio: "Mahasiswa Teknik Informatika yang membuat poster, banner, dan konten media sosial. Berbasis di Depok, Indonesia, dan terbuka untuk kolaborasi.", avatar: "/works/RIFQ__15_-_05_-_2026_.png", cv: "/CV_Rifq_Nur_Fikr_Akmal.pdf" });
+  const [profile, setProfile] = useState({ name: "Rifq Nur Fikr Akmal", role: "Graphic Designer", headline: "Turning ideas into visual stories.", bio: "Mahasiswa Teknik Informatika yang membuat poster, banner, dan konten media sosial. Berbasis di Depok, Indonesia, dan terbuka untuk kolaborasi.", avatar: "/profile.png", cv: "/CV_Rifq_Nur_Fikr_Akmal.pdf" });
   const [draft, setDraft] = useState({ title: "", src: "", category: "Graphic Design", year: "2026", desc: "", goal: "", concept: "", role: profile.role });
   const [adminLogged, setAdminLogged] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
@@ -84,9 +84,15 @@ export default function Page() {
   }, [open]);
   const toggleTheme = () => {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
-    document.documentElement.dataset.theme = next;
-    localStorage.setItem("portfolio-theme", next);
+    const applyTheme = () => {
+      setTheme(next);
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("portfolio-theme", next);
+    };
+
+    const view = (document as Document & { startViewTransition?: (callback: () => void) => { finished: Promise<void> } }).startViewTransition;
+    if (view) view.call(document, applyTheme);
+    else applyTheme();
   };
   const chooseCategory = (c: string) => { setCat(c); setCardRun(run => run + 1); };
   const pick = (c: string) => { chooseCategory(c); document.getElementById("projects")?.scrollIntoView(); };
@@ -152,7 +158,7 @@ export default function Page() {
       <main>
         <header className="top"><a href="#projects">Karya</a><a href="#contact">Hubungi saya</a><button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Ganti ke mode ${theme === "dark" ? "terang" : "gelap"}`} title={`Mode ${theme === "dark" ? "gelap" : "terang"}`}>{theme === "dark" ? <Sun size={18}/> : <Moon size={18}/>}</button></header>
         <section id="home" className="hero">
-          <motion.div className="avatar" initial={{opacity:0, scale:.85, rotate:-4}} animate={{opacity:1, scale:1, rotate:0}} transition={{duration:.8, ease:"easeOut"}}><Image src={profile.avatar} alt={profile.name} fill priority sizes="600px" unoptimized/></motion.div>
+          <motion.div className="avatar" initial={{opacity:0, y:18, scale:.96}} animate={{opacity:1, y:0, scale:1}} transition={{duration:.65,ease:[.22,1,.36,1]}}><Image src={profile.avatar} alt={profile.name} fill priority sizes="600px" unoptimized/></motion.div>
           <motion.div initial="hidden" animate="show" variants={{hidden:{}, show:{transition:{staggerChildren:.09}}}}>
             <motion.p variants={{hidden:{opacity:0,y:14},show:{opacity:1,y:0}}}>{profile.name}, {profile.role}</motion.p>
             <motion.h1 variants={{hidden:{opacity:0,y:24},show:{opacity:1,y:0}}}>{profile.headline}</motion.h1>
@@ -248,11 +254,11 @@ export default function Page() {
         </motion.div>)}</AnimatePresence>
       <AnimatePresence>{open && (
         <motion.div className="overlay" initial={{opacity:0}} animate={{opacity:1}} exit={{opacity:0}} onClick={() => setOpen(null)}>
-          <motion.div key={open.src} role="dialog" aria-modal="true" aria-label={open.title} className="modal" initial={{x:90, opacity:0}} animate={{x:0, opacity:1}} exit={{x:-90, opacity:0}} transition={{type:"spring",damping:26,stiffness:220}} onClick={e => e.stopPropagation()}>
+          <motion.div key={open.src} role="dialog" aria-modal="true" aria-label={open.title} className="modal" initial={{y:24,opacity:0,scale:.98}} animate={{y:0,opacity:1,scale:1}} exit={{y:16,opacity:0,scale:.98}} transition={{duration:.48,ease:[.16,1,.3,1]}} onClick={e => e.stopPropagation()}>
             <button autoFocus className="close" onClick={() => setOpen(null)} aria-label="Tutup"><X/></button>
             <button className="slide-nav prev" onClick={() => moveWork(-1)} aria-label="Karya sebelumnya"><ChevronLeft/></button>
             <button className="slide-nav next" onClick={() => moveWork(1)} aria-label="Karya berikutnya"><ChevronRight/></button>
-            <motion.div key={open.src} className={`modal-media slide-${slideDirection > 0 ? "next" : "prev"}`} initial={{opacity:0,rotateY:slideDirection > 0 ? -180 : 180,scale:.82}} animate={{opacity:1,rotateY:0,scale:1}} exit={{opacity:0,rotateY:slideDirection > 0 ? 180 : -180,scale:.82}} transition={{duration:1.15,ease:[0.16,1,0.3,1]}}><Image src={open.src} alt={open.title} width={open.w} height={open.h} sizes="(max-width:768px) 100vw, 700px" quality={90} unoptimized/></motion.div>
+            <motion.div key={open.src} className={`modal-media slide-${slideDirection > 0 ? "next" : "prev"}`} initial={{opacity:0,x:slideDirection > 0 ? 18 : -18,scale:.98}} animate={{opacity:1,x:0,scale:1}} exit={{opacity:0,x:slideDirection > 0 ? -18 : 18,scale:.98}} transition={{duration:.55,ease:[0.16,1,0.3,1]}}><Image src={open.src} alt={open.title} width={open.w} height={open.h} sizes="(max-width:768px) 100vw, 700px" quality={90} unoptimized/></motion.div>
             <div><h3>{open.title}</h3><p>{open.desc}</p>
               <dl><dt>Tujuan</dt><dd>{open.goal}</dd><dt>Konsep visual</dt><dd>{open.concept}</dd><dt>Peran</dt><dd>{open.role}</dd><dt>Kategori</dt><dd>{open.category}, {open.year}</dd></dl>
             </div>
